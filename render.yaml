@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: agriculture-ai-api
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: FLASK_ENV
+        value: production
+      - key: NLTK_DATA
+        value: /opt/render/project/src/nltk_data
+    healthCheckPath: /api/health
